@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>아이안심톡 다빈도 증상 대처법</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* 원본(icaretok.nemc.or.kr) 다빈도 증상 목록/상세 화면의 구조·색상을 참고해 새로 작성한 스타일 */
+  *{box-sizing:border-box}
+  html,body,div,span,h1,h2,h3,p,ul,li,a,button,input,details,summary{margin:0;padding:0;border:0;font-family:'Noto Sans KR','맑은 고딕',Dotum,AppleSDGothicNeo,Arial,sans-serif;color:#555;line-height:1.3;vertical-align:middle}
+  html,body{font-size:17px;background:#fff}
+  ul{list-style:none}
+  a{text-decoration:none;color:inherit;cursor:pointer}
+  button{cursor:pointer;background:none}
+  .hidden{display:none!important}
+
+  /* 상단 바 */
+  .topbar{background:#fff;border-bottom:1px solid #ddd}
+  .topbar .in{max-width:1200px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .topbar .brand{font-weight:700;font-size:20px;color:#0D6BC9;cursor:pointer}
+  .topbar .crumb{font-size:14px;color:#888}
+  .emg{font-size:14px;background:#fff0ef;color:#c7342f;border:1px solid #f5b7b3;border-radius:20px;padding:6px 14px}
+  .emg a{color:#c7342f;font-weight:700;text-decoration:underline}
+
+  .container{max-width:1200px;margin:0 auto;padding:0 20px 40px}
+  .title_area{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .title_area h2{font-size:35px;font-weight:700;color:#000;padding:15px 5px;display:inline-block;position:relative}
+  .title_area h2:after{content:'';position:absolute;bottom:16px;left:0;display:block;width:100%;height:10px;background:rgba(255,191,191,.5);border-radius:5px;z-index:-1}
+  .title_area h2{z-index:0}
+  .title_area._chatplus{justify-content:flex-start;gap:20px}
+  .title_area h2.subview{font-size:32px}
+
+  /* 목록 */
+  .info_div{position:relative;background:#fcf2d9;border-radius:50px;padding:25px 35px}
+  .info_div span{display:inline-block;line-height:1.6;font-size:17px;color:#555}
+  .search_row{margin:16px 0 0;display:flex;gap:8px;align-items:center}
+  .search_row input{flex:1;max-width:420px;height:46px;border:2px solid #000;border-radius:46px;padding:0 20px;font-size:17px;color:#000;text-align:center;outline:none}
+  .search_row button{height:46px;border:2px solid #000;border-radius:46px;padding:0 20px;font-size:16px;color:#000;background:#fffce8}
+  .dabindo_list{display:flex;flex-wrap:wrap;justify-content:space-between;margin-top:10px}
+  .dabindo_object{width:32%;margin-top:30px;border:1px solid #ddd;border-radius:25px;overflow:hidden;background:#fff}
+  .dabindo_object .subject{position:relative;background:#f0f0f0;height:70px}
+  .dabindo_object .subject span{font-weight:700;color:#000;font-size:22px;height:100%;display:flex;align-items:center;justify-content:center;padding:0 40px;text-align:center}
+  .dabindo_object ._content{padding:20px;display:flex;align-items:center;gap:15px;height:160px}
+  .dabindo_object ._content .imge{width:100px;height:100px;flex:none;border-radius:50%;background:#f0f0f0;display:flex;justify-content:center;align-items:center;font-size:44px}
+  .dabindo_object ._content .description{display:flex;flex:1;flex-direction:column;justify-content:center;height:100%}
+  .dabindo_object ._content .description span{line-height:1.4;font-size:18px}
+  .dabindo_list .dabindo_object{cursor:pointer;transition:box-shadow .15s}
+  .dabindo_list .dabindo_object:hover{box-shadow:0 2px 12px rgba(0,0,0,.12)}
+  .dabindo_list .dabindo_object:focus{outline:3px solid #42A4FF}
+  .dabindo_list::after{content:'';width:32%}
+  .nodata{margin:40px 0;text-align:center;color:#888;font-size:18px;width:100%}
+  .hit{font-size:14px;color:#0D6BC9;margin-top:6px;display:block}
+  .hits{width:100%;margin-top:20px}
+  .hits li{border:1px solid #ddd;border-radius:14px;padding:14px 18px;margin-top:10px;cursor:pointer}
+  .hits li:hover{background:#EAF5FF}
+  .hits b{color:#000}
+  .hits small{display:block;color:#888;margin-top:4px}
+  mark{background:#ffe58a;color:inherit}
+
+  /* 상세 */
+  .search_top{position:relative;display:flex;gap:8px;align-items:center}
+  #showRespList,.nav_btn{height:46px;padding:0 22px;border:2px solid #000;border-radius:30px;color:#000;font-size:17px;font-weight:700;background:#fffce8;display:inline-flex;align-items:center}
+  .nav_btn{font-weight:500;background:#fff}
+  #otherRespList{display:none}
+  #otherRespList.on{display:flex;flex-direction:column;position:absolute;z-index:99;top:52px;left:0;width:230px;gap:14px;padding:22px 20px;background:#fff;border:1px solid #ddd;border-radius:20px;box-shadow:0 0 6px rgba(0,0,0,.1)}
+  #otherRespList.on li a{letter-spacing:-1px;color:#555}
+  #otherRespList.on li a:hover{color:#FD695C;text-decoration:underline}
+  .dabindo_view_wrap{display:flex;justify-content:space-between;margin-top:20px;gap:1%}
+  .davindo_contents{width:40%}
+  .dabindo_view_wrap .dabindo_object{width:100%;margin:0 0 30px 0}
+  .dabindo_view_wrap .dabindo_object ._content{height:auto;min-height:85px}
+  .dabindo_chat_box{display:flex;justify-content:space-between}
+  .content_div{width:49%;border:1px solid #399EE5;border-radius:10px;min-height:520px;background:#fff}
+  .content_div .title{padding:12px 13px;background:#EAF5FF;border-radius:9px 9px 0 0;color:#000}
+  .self_chat_div,.detail_div{padding:20px;overflow-y:auto;display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start;align-content:flex-start}
+  .self_chat_div{height:519px}
+  .detail_div{height:460px}
+  .self_chat_div>div{width:100%;border-radius:10px;border:1px solid #E8E8E8}
+  .self_chat_div>div>a{padding:12px 13px;background:#EAF5FF;border-radius:10px;display:inline-block;width:100%;color:#333}
+  .self_chat_div>div>a.on{background:#0D6BC9;color:#fff}
+  .detail_div ul{width:100%}
+  .detail_div li{line-height:20px;padding:10px 5px 10px 13px;text-align:left;border-bottom:1px solid #f0f0f0}
+  .detail_div li:last-child{border-bottom:0}
+  .detail_div li a{color:#333}
+  .detail_div li a:hover{color:#0D6BC9;text-decoration:underline}
+  .detail_div li a.on{color:#0D6BC9;font-weight:700}
+  .list_resp .empty{color:#999;padding:20px 0;width:100%;text-align:center;font-size:15px}
+
+  /* 챗봇 대용 패널 (원본은 외부 챗봇 iframe) */
+  .davindo_qna{min-height:600px;width:59%;border:7px solid #65b6ff;border-radius:10px;background:#fff;display:flex;flex-direction:column;overflow:hidden}
+  .qna_head{background:#007AE7;color:#fff;padding:12px 16px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;align-items:center}
+  .qna_head span{color:#fff}
+  .qna_head button{color:#fff;border:1px solid rgba(255,255,255,.7);border-radius:14px;padding:3px 12px;font-size:13px}
+  #chat{flex:1;overflow-y:auto;padding:16px;background:#EFF7FF;height:600px}
+  .row{margin:0 0 12px;display:flex}
+  .row.user{justify-content:flex-end}
+  .bubble{max-width:92%;background:#fff;border-radius:4px 14px 14px 14px;padding:12px 14px;line-height:1.55;font-size:16px;color:#333;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  .bubble *{font-size:inherit;color:inherit;line-height:inherit}
+  .row.user .bubble{background:linear-gradient(180deg,#68BBFF 0%,#1D7FFF 100%);color:#fff;border-radius:14px 4px 14px 14px}
+  .bubble.card{padding:0;overflow:hidden;width:92%;white-space:normal}
+  .bubble.card img{width:100%;display:block;background:#f4f4f4}
+  .bubble.card .ct{padding:12px 14px}
+  .bubble.card .ct h3{font-size:17px;font-weight:700;color:#000;margin-bottom:4px}
+  .bubble.card .ct .st{color:#0D6BC9;font-weight:500;margin-bottom:8px}
+  .bubble.card .ct .tx{white-space:pre-wrap}
+  .bubble.card .ct .src{margin-top:8px;font-size:13px;color:#888}
+  .bubble img.solo{width:100%;display:block;border-radius:10px}
+  .subcard{width:92%;background:#fff;border-radius:12px;box-shadow:0 1px 2px rgba(0,0,0,.08);overflow:hidden;margin-bottom:10px}
+  .subcard .stt{padding:12px 14px;font-weight:700;color:#000;background:#F4F4F4;white-space:pre-wrap}
+  .subcard ul li a{display:block;padding:11px 14px;border-top:1px solid #eee;color:#0D6BC9}
+  .subcard ul li a:hover{background:#EFF7FF}
+  .qr{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 14px}
+  .qr a{border:1px solid #1D7FFF;color:#1D7FFF;background:#fff;border-radius:50px;padding:8px 16px;font-size:15px}
+  .qr a:hover{background:#1D7FFF;color:#fff}
+  .qr a.back{border-color:#aaa;color:#666}
+  .qr a.back:hover{background:#aaa;color:#fff}
+  .bubble a.lk{display:inline-block;margin:6px 6px 0 0;padding:8px 14px;border-radius:30px;background:#007AE7;color:#fff!important;font-weight:700}
+  .bubble a.lk *{color:#fff!important}
+
+  /* 푸터 / 고지 */
+  .notice{margin-top:30px;padding:16px 20px;background:#f7f7f7;border-radius:14px;font-size:14px;color:#666;line-height:1.6}
+  .notice b{color:#c7342f}
+  footer.foot{border-top:1px solid #ddd;padding:18px 20px;text-align:center;font-size:13px;color:#777;line-height:1.6;background:#fafafa}
+  footer.foot a{color:#0D6BC9;text-decoration:underline}
+
+  @media (max-width:1100px){
+    .dabindo_view_wrap{flex-direction:column;gap:20px}
+    .davindo_contents,.davindo_qna{width:100%}
+    .dabindo_object{width:48.5%}
+    .dabindo_list::after{display:none}
+    .dabindo_list{gap:3%}
+  }
+  @media (max-width:700px){
+    .title_area h2,.title_area h2.subview{font-size:28px}
+    .dabindo_object{width:100%}
+    .info_div{padding:20px;border-radius:30px}
+    .dabindo_chat_box{flex-direction:column;gap:20px}
+    .content_div{width:100%;min-height:0}
+    .self_chat_div{height:auto;max-height:400px}
+    .detail_div{height:auto;max-height:400px;min-height:120px}
+    #chat{height:520px}
+    .topbar .in{padding:10px 14px}
+  }
+  @media print{.topbar,.davindo_qna .qna_head button,.search_row,#showRespList,.nav_btn{display:none}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="in">
+  <div><span class="brand" id="brand">아이안심톡 · 대처법</span> <span class="crumb" id="crumb">&gt; 다빈도 증상</span></div>
+  <div class="emg">응급 시 <a href="tel:119">119</a> 또는 가까운 응급실로 · 참고용 정보입니다</div>
+</div></div>
+
+<div class="container" id="app">
+  <!-- 목록 화면 -->
+  <section id="viewList">
+    <div class="title_area"><h2>다빈도 증상</h2></div>
+    <div class="dabindo_list_wrap symptom">
+      <div class="info_div"><span>
+        다빈도 증상이란 소아에서 자주 발생하는 증상을 의미합니다.<br>
+        이는 소아과 진료 시 흔히 볼 수 있는 주요 증상들이며, 주요 증상으로는 발열, 이비인후과 증상, 피부 및 알레르기 증상 등이 있습니다.
+      </span></div>
+      <div class="search_row">
+        <input id="q" type="search" placeholder="증상을 입력하세요." title="증상" autocomplete="off">
+        <button id="qbtn" type="button">검색</button>
+        <button id="qclr" type="button" class="hidden">초기화</button>
+      </div>
+      <div id="dabindo_list" class="dabindo_list"></div>
+      <ul id="hits" class="hits hidden"></ul>
+    </div>
+  </section>
+
+  <!-- 상세 화면 -->
+  <section id="viewDetail" class="hidden">
+    <div class="title_area _chatplus">
+      <h2 class="subview" id="dTitle"></h2>
+      <div class="search_top">
+        <a id="showRespList" role="button" tabindex="0" aria-expanded="false">증상 더보기</a>
+        <ul id="otherRespList"></ul>
+        <a class="nav_btn" id="prevBtn" role="button" tabindex="0">◀ 이전</a>
+        <a class="nav_btn" id="nextBtn" role="button" tabindex="0">다음 ▶</a>
+        <a class="nav_btn" id="toList" role="button" tabindex="0">목록</a>
+      </div>
+    </div>
+    <div class="content_wrap davindo_wrap">
+      <div class="dabindo_view_wrap">
+        <div class="davindo_contents">
+          <div class="dabindo_object">
+            <div class="subject"><span class="respTitle" id="dTitle2"></span></div>
+            <div class="_content"><div class="description"><span class="respContent" id="dSummary"></span></div></div>
+          </div>
+          <div class="dabindo_chat_box">
+            <div class="content_div"><div class="self_chat_div" id="subList"></div></div>
+            <div class="content_div list_resp">
+              <div class="title" id="detTitle" style="display:none"></div>
+              <div class="detail_div" id="detList"><div class="empty">왼쪽에서 아이의 증상을 선택해 주세요.</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="davindo_qna" id="sub_tab1">
+          <div class="qna_head"><span>소아응급상담 · 대처법 안내</span><button type="button" id="chatReset">처음으로</button></div>
+          <div id="chat" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="notice">
+    <b>※ 참고용 정보입니다.</b> 이 화면의 내용은 아이안심톡(국립중앙의료원)이 공개한 안내를 개인 참고용으로 옮겨 둔 것으로, 의사의 진료를 대신하지 않습니다.
+    아이가 축 처지거나 반응이 없고, 숨쉬기 힘들어하거나 얼굴·입술이 파래지는 등 응급이 의심되면 즉시 <b>119</b> 또는 가까운 응급실/병원을 이용하세요.
+  </div>
+</div>
+
+<footer class="foot">
+  출처: 아이안심톡(국립중앙의료원) · 대처법 &gt; 다빈도 증상 —
+  <a href="https://icaretok.nemc.or.kr/pec/portal/resp/respListPage.do" target="_blank" rel="noopener noreferrer">원문 보기</a><br>
+  참고용이며 응급 시 119/병원 · 개인용 사본입니다 (수집일: <span id="collected"></span>)
+</footer>
+
+<script>
+(function(){
+  var DATA=null, CATS=[], cur=null, curSub=-1, E_GEN='https://www.e-gen.or.kr/';
+  var EMOJI=['🌡️','😮‍💨','🤢','😣','🩹','👂','👁️','🚽','🤕','💊'];
+  function $(id){return document.getElementById(id)}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function clear(n){while(n.firstChild)n.removeChild(n.firstChild)}
+  function clean(s){return String(s==null?'':s).replace(/\*\*/g,'').replace(/\s+$/,'')}
+  function safeUrl(u){
+    if(/^https?:\/\//i.test(u)||/^tel:/i.test(u))return u;
+    if(/openMap/i.test(u))return E_GEN; // 원본은 자체 지도 팝업 → 응급의료포털로 대체
+    return null;
+  }
+
+  google.script.run.withSuccessHandler(init).withFailureHandler(function(e){
+    $('dabindo_list').textContent='데이터를 불러오지 못했습니다: '+(e&&e.message||e);
+  }).getData();
+
+  function init(d){
+    DATA=d;CATS=d.categories;$('collected').textContent=d.collectedAt;
+    renderList(CATS);
+    $('q').addEventListener('keydown',function(e){if(e.key==='Enter')doSearch()});
+    $('qbtn').onclick=doSearch;
+    $('qclr').onclick=function(){$('q').value='';doSearch()};
+    $('brand').onclick=function(){location.hash='#/'};
+    $('toList').onclick=function(){location.hash='#/'};
+    $('prevBtn').onclick=function(){go(-1)};$('nextBtn').onclick=function(){go(1)};
+    $('showRespList').onclick=toggleOther;
+    $('showRespList').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();toggleOther()}};
+    $('chatReset').onclick=function(){if(cur)resetChat()};
+    document.addEventListener('click',function(e){if(!e.target.closest('.search_top'))closeOther()});
+    window.addEventListener('hashchange',route);
+    route();
+  }
+
+  function route(){
+    var m=/^#\/c\/(\d+)(?:\/(\d+))?/.exec(location.hash);
+    if(m){
+      var c=CATS.filter(function(x){return String(x.id)===m[1]})[0];
+      if(c){showDetail(c,m[2]!=null?+m[2]:-1);return}
+    }
+    showListView();
+  }
+  function showListView(){
+    cur=null;$('viewDetail').classList.add('hidden');$('viewList').classList.remove('hidden');
+    $('crumb').textContent='> 다빈도 증상';window.scrollTo(0,0);
+  }
+
+  /* 목록 */
+  function renderList(list){
+    var box=$('dabindo_list');clear(box);
+    if(!list.length){box.appendChild(el('div','nodata','검색 결과가 없습니다.'));return}
+    list.forEach(function(c){
+      var i=CATS.indexOf(c);
+      var o=el('div','dabindo_object');o.tabIndex=0;o.setAttribute('role','link');
+      var s=el('div','subject');s.appendChild(el('span','respTitle',c.title));o.appendChild(s);
+      var ct=el('div','_content');ct.appendChild(el('div','imge',EMOJI[i%EMOJI.length]));
+      var ds=el('div','description');var sp=el('span','respContent',c.summary);ds.appendChild(sp);
+      ct.appendChild(ds);o.appendChild(ct);
+      function open(){location.hash='#/c/'+c.id}
+      o.onclick=open;o.onkeydown=function(e){if(e.key==='Enter')open()};
+      box.appendChild(o);
+    });
+  }
+
+  /* 검색: 증상/세부증상/본문 전체 */
+  function blocksText(bl){
+    return (bl||[]).map(function(b){return [b.title,b.subtitle,b.text].filter(String).join(' ')}).join(' ');
+  }
+  function doSearch(){
+    var q=$('q').value.trim().toLowerCase();
+    var hits=$('hits');clear(hits);
+    if(!q){hits.classList.add('hidden');$('qclr').classList.add('hidden');renderList(CATS);$('dabindo_list').classList.remove('hidden');return}
+    $('qclr').classList.remove('hidden');
+    var cl=CATS.filter(function(c){return (c.title+' '+c.summary).toLowerCase().indexOf(q)>=0});
+    renderList(cl);
+    var n=0;
+    CATS.forEach(function(c){c.subs.forEach(function(s,si){
+      s.sections.forEach(function(sec){
+        var t=blocksText(sec.blocks),low=(s.title+' '+t).toLowerCase(),p=low.indexOf(q);
+        if(p<0||n>=40)return;n++;
+        var li=el('li');var b=el('b',null,c.title+' › '+s.title.trim());li.appendChild(b);
+        li.appendChild(el('small',null,'['+sec.kindLabel+'] '+snippet(t,q)));
+        li.onclick=function(){location.hash='#/c/'+c.id+'/'+si+'/'+encodeURIComponent(sec.intentId)};
+        hits.appendChild(li);
+      });
+    })});
+    hits.classList.toggle('hidden',!n);
+  }
+  function snippet(t,q){
+    t=t.replace(/\s+/g,' ');var p=t.toLowerCase().indexOf(q);
+    if(p<0)return t.slice(0,60)+'…';
+    var a=Math.max(0,p-25);return (a?'…':'')+t.slice(a,p+q.length+45)+'…';
+  }
+
+  /* 상세 */
+  function showDetail(c,si){
+    var changed=cur!==c;cur=c;
+    $('viewList').classList.add('hidden');$('viewDetail').classList.remove('hidden');
+    $('crumb').textContent='> 다빈도 증상 > '+c.title;
+    $('dTitle').textContent=c.title;$('dTitle2').textContent=c.title;$('dSummary').textContent=c.summary;
+    var ul=$('otherRespList');clear(ul);
+    CATS.forEach(function(x){if(x!==c){var li=el('li'),a=el('a',null,x.title);a.onclick=function(){closeOther();location.hash='#/c/'+x.id};li.appendChild(a);ul.appendChild(li)}});
+    closeOther();
+    var sl=$('subList');clear(sl);
+    c.subs.forEach(function(s,i){
+      var d=el('div'),a=el('a','chat_title',s.title.trim());a.tabIndex=0;a.setAttribute('role','button');
+      a.onclick=function(){location.hash='#/c/'+c.id+'/'+i};
+      a.onkeydown=function(e){if(e.key==='Enter')a.onclick()};
+      d.appendChild(a);sl.appendChild(d);
+    });
+    if(changed)resetChat();
+    selectSub(si);
+    if(changed)window.scrollTo(0,0);
+    // 검색 결과에서 온 경우: 해당 구분 바로 열기
+    var m=/^#\/c\/\d+\/\d+\/(.+)$/.exec(location.hash);
+    if(m&&si>=0){var iid=decodeURIComponent(m[1]);var sec=c.subs[si].sections.filter(function(x){return x.intentId===iid})[0];if(sec)sendSection(c.subs[si],sec)}
+  }
+  function selectSub(i){
+    curSub=i;
+    var links=document.querySelectorAll('#subList a.chat_title');
+    Array.prototype.forEach.call(links,function(a,k){a.classList.toggle('on',k===i);if(k===i)a.title='선택됨';else a.removeAttribute('title')});
+    var t=$('detTitle'),dl=$('detList');clear(dl);
+    if(i<0){t.style.display='none';dl.appendChild(el('div','empty','왼쪽에서 아이의 증상을 선택해 주세요.'));return}
+    var s=cur.subs[i];t.textContent=s.title.trim();t.style.display='';
+    var ul=el('ul');
+    s.sections.forEach(function(sec,k){
+      if(sec.kind==='hospital')return; // 원본도 목록에서는 마지막 '주변 병원·119 안내' 제외 (챗봇에서 안내)
+      var li=el('li'),a=el('a',null,sec.label);a.tabIndex=0;
+      a.onclick=function(){sendSection(s,sec)};a.onkeydown=function(e){if(e.key==='Enter')sendSection(s,sec)};
+      li.appendChild(a);ul.appendChild(li);
+    });
+    dl.appendChild(ul);
+  }
+  function go(d){
+    var i=CATS.indexOf(cur)+d;if(i<0)i=CATS.length-1;if(i>=CATS.length)i=0;
+    location.hash='#/c/'+CATS[i].id;
+  }
+  function toggleOther(){
+    var u=$('otherRespList'),b=$('showRespList'),on=!u.classList.contains('on');
+    u.classList.toggle('on',on);b.setAttribute('aria-expanded',on);
+  }
+  function closeOther(){$('otherRespList').classList.remove('on');$('showRespList').setAttribute('aria-expanded','false')}
+
+  /* 챗 패널 */
+  function chat(){return $('chat')}
+  function bottom(){var c=chat();setTimeout(function(){c.scrollTop=c.scrollHeight},30)}
+  function userSay(t){var r=el('div','row user');r.appendChild(el('div','bubble',t));chat().appendChild(r);bottom()}
+  function botText(t,links){
+    var r=el('div','row'),b=el('div','bubble');b.appendChild(document.createTextNode(clean(t)));addLinks(b,links);r.appendChild(b);chat().appendChild(r);
+  }
+  function addLinks(b,links){
+    (links||[]).forEach(function(l){var u=safeUrl(l.url);if(!u)return;
+      var a=el('a','lk',l.label);a.href=u;if(!/^tel:/.test(u)){a.target='_blank';a.rel='noopener noreferrer'}b.appendChild(a)});
+  }
+  function img(url,cls){
+    var i=document.createElement('img');i.referrerPolicy='no-referrer';i.alt='';i.loading='lazy';if(cls)i.className=cls;
+    i.onerror=function(){i.style.display='none'};i.src=url;return i;
+  }
+  function botBlocks(bl){
+    bl.forEach(function(b){
+      var r=el('div','row');
+      if(b.type==='text'){botText(b.text,b.links);return}
+      if(b.type==='image'){var x=el('div','bubble');x.appendChild(img(b.imageUrl,'solo'));r.appendChild(x);chat().appendChild(r);return}
+      var x=el('div','bubble card');
+      if(b.imageUrl)x.appendChild(img(b.imageUrl));
+      var ct=el('div','ct');
+      if(b.title)ct.appendChild(el('h3',null,clean(b.title)));
+      if(b.subtitle)ct.appendChild(el('div','st',clean(b.subtitle)));
+      if(b.text)ct.appendChild(el('div','tx',clean(b.text)));
+      if(b.source)ct.appendChild(el('div','src','출처: '+b.source));
+      addLinks(ct,b.links);
+      x.appendChild(ct);r.appendChild(x);chat().appendChild(r);
+    });
+  }
+  function resetChat(){
+    clear(chat());
+    botText('아이안심톡 · '+cur.title+'\n\n'+cur.intro);
+    cur.subs.forEach(function(s,i){
+      var r=el('div','row'),card=el('div','subcard');
+      card.appendChild(el('div','stt',s.title.trim()));
+      var ul=el('ul');
+      s.sections.forEach(function(sec){
+        var li=el('li'),a=el('a',null,sec.label);a.onclick=function(){selectSubQuiet(i);sendSection(s,sec)};li.appendChild(a);ul.appendChild(li);
+      });
+      card.appendChild(ul);r.appendChild(card);chat().appendChild(r);
+    });
+    chat().scrollTop=0;
+  }
+  function selectSubQuiet(i){
+    if(curSub!==i){history.replaceState(null,'','#/c/'+cur.id+'/'+i);selectSub(i)}
+  }
+  function sendSection(s,sec){
+    userSay(sec.label);
+    setTimeout(function(){
+      botBlocks(sec.blocks);
+      // 퀵리플라이: 같은 증상의 다른 안내 + 이전으로
+      var q=el('div','qr');
+      s.sections.forEach(function(o){
+        if(o===sec)return;
+        var a=el('a',null,o.label);a.onclick=function(){sendSection(s,o)};q.appendChild(a);
+      });
+      var back=el('a','back','이전으로 돌아갈래요');back.onclick=function(){resetChatBack()};q.appendChild(back);
+      chat().appendChild(q);bottom();
+    },120);
+  }
+  function resetChatBack(){
+    userSay('이전으로 돌아갈래요');
+    setTimeout(function(){
+      botText(cur.intro);
+      cur.subs.forEach(function(s,i){
+        var r=el('div','row'),card=el('div','subcard');card.appendChild(el('div','stt',s.title.trim()));
+        var ul=el('ul');s.sections.forEach(function(sec){var li=el('li'),a=el('a',null,sec.label);a.onclick=function(){selectSubQuiet(i);sendSection(s,sec)};li.appendChild(a);ul.appendChild(li)});
+        card.appendChild(ul);r.appendChild(card);chat().appendChild(r);
+      });bottom();
+    },120);
+  }
+})();
+</script>
+</body>
+</html>
