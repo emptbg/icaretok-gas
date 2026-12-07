@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ko">
 <head>
 <base target="_top">
@@ -412,6 +412,7 @@
     if(curSub!==i){history.replaceState(null,'','#/c/'+cur.id+'/'+i);selectSub(i)}
   }
   function sendSection(s,sec){
+    clear(chat());
     userSay(sec.label);
     setTimeout(function(){
       botBlocks(sec.blocks);
@@ -422,20 +423,10 @@
         var a=el('a',null,o.label);a.onclick=function(){sendSection(s,o)};q.appendChild(a);
       });
       var back=el('a','back','이전으로 돌아갈래요');back.onclick=function(){resetChatBack()};q.appendChild(back);
-      chat().appendChild(q);bottom();
+      chat().appendChild(q);chat().scrollTop=0;
     },120);
   }
-  function resetChatBack(){
-    userSay('이전으로 돌아갈래요');
-    setTimeout(function(){
-      botText(cur.intro);
-      cur.subs.forEach(function(s,i){
-        var r=el('div','row'),card=el('div','subcard');card.appendChild(el('div','stt',s.title.trim()));
-        var ul=el('ul');s.sections.forEach(function(sec){var li=el('li'),a=el('a',null,sec.label);a.onclick=function(){selectSubQuiet(i);sendSection(s,sec)};li.appendChild(a);ul.appendChild(li)});
-        card.appendChild(ul);r.appendChild(card);chat().appendChild(r);
-      });bottom();
-    },120);
-  }
+  function resetChatBack(){resetChat()}
 })();
 </script>
 </body>
